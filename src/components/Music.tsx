@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { SONGS } from "@/constants/songs";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { useI18n } from "@/context/I18nContext";
 import Reveal from "./Reveal";
 
 const formatTime = (seconds: number) => {
@@ -28,6 +29,7 @@ export default function Music() {
     handleSeek,
     currentSong,
   } = useAudioPlayer();
+  const { t } = useI18n();
 
   const sectionRef = useRef<HTMLElement>(null);
   const entry = useIntersectionObserver(sectionRef, { threshold: 0.1 });
@@ -50,7 +52,7 @@ export default function Music() {
       <div className="mb-12 md:mb-24 z-20">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase mb-4">
-            Listen to her journey
+            {t.music.label}
           </p>
         </Reveal>
         <Reveal>
@@ -58,7 +60,7 @@ export default function Music() {
             className="text-[12vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] tracking-tighter uppercase"
             style={{ textShadow: "0px 0px 40px rgba(255,255,255,0.4)" }}
           >
-            MUSIC
+            {t.music.heading}
           </h2>
         </Reveal>
       </div>
@@ -110,7 +112,7 @@ export default function Music() {
                   className="w-full text-center flex flex-col items-center mt-6"
                 >
                   <span className="text-[10px] text-gray-500 tracking-widest uppercase mb-2">
-                    {song.artist}
+                    {t.music.featured}
                   </span>
                   <span className="text-xs text-gray-300 uppercase tracking-widest">
                     {song.title}
@@ -125,15 +127,19 @@ export default function Music() {
         <div className="-mt-6 md:-mt-2 flex flex-col items-center w-full z-30 relative">
           <Reveal className="flex flex-col items-center">
             <div className="text-[10px] text-gray-500 tracking-[0.2em] uppercase mb-2">
-              {currentSong.artist}
+              {t.music.featured}
             </div>
             <div className="text-lg md:text-xl font-black leading-[0.85] tracking-tighter uppercase [word-spacing:0.15em] mb-8">
               {currentSong.title}
             </div>
           </Reveal>
 
-          {/* Progress */}
-          <Reveal className="flex items-center gap-4 w-full max-w-md text-xs text-gray-500 font-medium mb-3 md:mb-4 px-4">
+          {/* Progress. Left-to-right in every language, like the transport
+              buttons below: it follows the track, not the text. */}
+          <Reveal
+            dir="ltr"
+            className="flex items-center gap-4 w-full max-w-md text-xs text-gray-500 font-medium mb-3 md:mb-4 px-4"
+          >
             <span className="w-8 text-right text-gray-300">
               {formatTime(progress)}
             </span>
@@ -146,7 +152,7 @@ export default function Music() {
                 value={progress}
                 onChange={(e) => handleSeek(parseFloat(e.target.value))}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                aria-label="Seek progress"
+                aria-label={t.music.seek}
               />
               {/* Filled part */}
               <div
@@ -167,10 +173,14 @@ export default function Music() {
           {/* Bottom Area: Controls & Links */}
           <div className="relative w-full flex flex-col md:flex-row items-center justify-center mt-2 md:mt-0 px-4 md:px-0 min-h-[100px]">
             {/* Controls Block */}
-            <Reveal className="flex items-center justify-center gap-12 mb-12 md:mb-0">
+            <Reveal
+              dir="ltr"
+              className="flex items-center justify-center gap-12 mb-12 md:mb-0"
+            >
               {/* Prev */}
               <button
                 onClick={handlePrev}
+                aria-label={t.music.previous}
                 className="text-gray-400 hover:text-white hover:scale-110 transition-all p-2"
               >
                 <svg
@@ -185,6 +195,7 @@ export default function Music() {
               {/* Play */}
               <button
                 onClick={togglePlay}
+                aria-label={isPlaying ? t.music.pause : t.music.play}
                 className="w-16 h-16 md:w-20 md:h-20 rounded-full border border-white/30 bg-black/40 backdrop-blur-md flex items-center justify-center text-white hover:bg-red-600 hover:border-red-600 hover:scale-105 transition-all shadow-lg"
               >
                 {isPlaying ? (
@@ -211,6 +222,7 @@ export default function Music() {
               {/* Next */}
               <button
                 onClick={handleNext}
+                aria-label={t.music.next}
                 className="text-gray-400 hover:text-white hover:scale-110 transition-all p-2"
               >
                 <svg
@@ -225,7 +237,7 @@ export default function Music() {
             </Reveal>
 
             {/* External Links Block */}
-            <Reveal className="md:absolute md:left-0 md:top-1/2 md:-translate-y-[70px] flex flex-row md:flex-col justify-center md:justify-start gap-8 md:gap-4 items-center md:items-start w-full md:w-auto z-40">
+            <Reveal className="md:absolute md:start-0 md:top-1/2 md:-translate-y-[70px] flex flex-row md:flex-col justify-center md:justify-start gap-8 md:gap-4 items-center md:items-start w-full md:w-auto z-40">
               {/* Apple Music */}
               <a
                 href="https://music.apple.com/us/artist/shahova/1525596894"

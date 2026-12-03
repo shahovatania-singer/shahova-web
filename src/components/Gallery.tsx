@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "./Reveal";
+import { useI18n } from "@/context/I18nContext";
+import { fmt } from "@/i18n/dictionaries";
 
 const imageData = [
   { id: "06-l", type: "huge" },
@@ -27,10 +29,11 @@ const imageData = [
   { id: "14-p", type: "portrait" },
 ];
 
-const images = imageData.map((img) => ({
+const images = imageData.map((img, i) => ({
   id: img.id,
   src: `/image/${img.id}.webp`,
-  alt: `Gallery image ${img.id}`,
+  /** Fills the `{n}` in the dictionary's alt text. */
+  number: i + 1,
   type: img.type,
 }));
 
@@ -52,6 +55,7 @@ const getBoxClass = (type: LayoutType) => {
 };
 
 export default function Gallery() {
+  const { t, dir } = useI18n();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -77,14 +81,18 @@ export default function Gallery() {
     }
   };
 
-  // Handle ESC key to close and arrows for navigation
+  // Handle ESC key to close and arrows for navigation. "Next" lies in the
+  // reading direction, so in right-to-left it is the left arrow.
   useEffect(() => {
+    const prevKey = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+    const nextKey = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSelectedImage(null);
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === prevKey) {
         if (currentIndex > 0) setSelectedImage(images[currentIndex - 1].src);
-      } else if (e.key === "ArrowRight") {
+      } else if (e.key === nextKey) {
         if (currentIndex !== -1 && currentIndex < images.length - 1) {
           setSelectedImage(images[currentIndex + 1].src);
         }
@@ -102,7 +110,7 @@ export default function Gallery() {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedImage, currentIndex]);
+  }, [selectedImage, currentIndex, dir]);
 
   return (
     <section
@@ -112,7 +120,7 @@ export default function Gallery() {
       {/* Top Label */}
       <Reveal className="mb-6">
         <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase">
-          CAPTURED MOMENTS
+          {t.gallery.label}
         </p>
       </Reveal>
 
@@ -122,7 +130,7 @@ export default function Gallery() {
           className="text-[12vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] tracking-tighter uppercase"
           style={{ textShadow: "0px 0px 40px rgba(255,255,255,0.4)" }}
         >
-          GALLERY
+          {t.gallery.heading}
         </h2>
       </Reveal>
 
@@ -137,7 +145,7 @@ export default function Gallery() {
             >
               <Image
                 src={img.src}
-                alt={img.alt}
+                alt={fmt(t.gallery.photo, { n: img.number })}
                 fill
                 sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 16vw"
                 className="object-cover bg-zinc-900 transition-transform duration-700 ease-in-out group-hover:scale-105"
@@ -165,7 +173,8 @@ export default function Gallery() {
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedImage(null)}
-                  className="absolute top-6 right-6 md:top-8 md:right-8 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
+                  aria-label={t.common.close}
+                  className="absolute top-6 end-6 md:top-8 md:end-8 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -183,15 +192,17 @@ export default function Gallery() {
                   </svg>
                 </button>
 
-                {/* Prev Button */}
+                {/* Prev Button — on the side the reader came from, so on the
+                    right in right-to-left, with its chevron turned to match. */}
                 {currentIndex > 0 && (
                   <button
                     onClick={handlePrev}
-                    className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
+                    aria-label={t.gallery.previous}
+                    className="absolute start-4 md:start-8 top-1/2 -translate-y-1/2 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-8 w-8"
+                      className="h-8 w-8 rtl:-scale-x-100"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -210,11 +221,12 @@ export default function Gallery() {
                 {currentIndex !== -1 && currentIndex < images.length - 1 && (
                   <button
                     onClick={handleNext}
-                    className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
+                    aria-label={t.gallery.next}
+                    className="absolute end-4 md:end-8 top-1/2 -translate-y-1/2 z-50 p-2 text-gray-400 hover:text-white bg-black/20 hover:bg-black/30 rounded-full transition-all"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-8 w-8"
+                      className="h-8 w-8 rtl:-scale-x-100"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -239,7 +251,9 @@ export default function Gallery() {
                     exit={{ scale: 0.95, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     src={selectedImage}
-                    alt="Fullscreen gallery image"
+                    alt={fmt(t.gallery.photo, {
+                      n: images[currentIndex]?.number ?? "",
+                    })}
                     className="max-w-[90vw] max-h-[calc(100vh-7rem)] w-auto h-auto object-contain shadow-2xl"
                     onClick={(e) => e.stopPropagation()} // Prevent click from closing when clicking exactly on the image
                   />

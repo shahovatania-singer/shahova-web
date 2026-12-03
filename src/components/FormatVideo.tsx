@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
+import { useI18n } from "@/context/I18nContext";
+import { fmt } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 
 /** How long tapped-open controls stay up on a touch screen. */
@@ -48,6 +50,9 @@ export default function FormatVideo({
   onEnded,
 }: FormatVideoProps) {
   const { pauseMusic } = useAudioPlayer();
+  const { t } = useI18n();
+  const labels = t.format.video;
+  const name = { name: label };
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // These mirror the element rather than drive it. The element is what the
@@ -207,7 +212,10 @@ export default function FormatVideo({
   const busy = wantsPlay && (!loaded || buffering);
 
   return (
+    // Media controls keep their left-to-right layout in Hebrew too: the
+    // progress bar fills the way the clip plays, as on any player.
     <div
+      dir="ltr"
       className="group absolute inset-0 overflow-hidden"
       onPointerDown={(e) => {
         pointerType.current = e.pointerType;
@@ -221,7 +229,7 @@ export default function FormatVideo({
         muted={muted}
         playsInline
         preload="none"
-        aria-label={`${label} performance`}
+        aria-label={fmt(labels.label, name)}
         className={cn(
           "absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-0",
           loaded && "opacity-100 transition-opacity duration-500",
@@ -267,7 +275,7 @@ export default function FormatVideo({
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={`Play ${label} video`}
+          aria-label={fmt(labels.play, name)}
           className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-red-600/90 text-white shadow-[0_0_40px_rgba(220,38,38,0.6)] backdrop-blur-sm transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <PlayIcon size={28} className="ml-1" />
@@ -303,7 +311,7 @@ export default function FormatVideo({
             step="any"
             value={time}
             onChange={handleSeek}
-            aria-label={`Seek ${label} video`}
+            aria-label={fmt(labels.seek, name)}
             className="peer absolute -top-2 left-0 m-0 h-5 w-full cursor-pointer opacity-0"
           />
           <div
@@ -320,7 +328,7 @@ export default function FormatVideo({
           <button
             type="button"
             onClick={togglePlay}
-            aria-label={paused ? `Play ${label} video` : `Pause ${label} video`}
+            aria-label={fmt(paused ? labels.play : labels.pause, name)}
             className={cn(
               "flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:text-red-500 focus-visible:outline-2 focus-visible:outline-white",
               hit,
@@ -341,7 +349,7 @@ export default function FormatVideo({
       <button
         type="button"
         onClick={toggleMute}
-        aria-label={muted ? "Turn sound on" : "Turn sound off"}
+        aria-label={muted ? labels.soundOn : labels.soundOff}
         className={cn(
           "absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-[opacity,color] duration-300 hover:text-red-500 focus-visible:outline-2 focus-visible:outline-white",
           reveal,

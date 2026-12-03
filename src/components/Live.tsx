@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import VideoModal from "./VideoModal";
 import Reveal from "./Reveal";
+import { useI18n } from "@/context/I18nContext";
 
 const PERFORMANCES = [
   {
@@ -57,6 +58,7 @@ const PERFORMANCES = [
 ];
 
 export default function Live() {
+  const { t } = useI18n();
   const [selectedVideo, setSelectedVideo] = useState<{
     url: string;
     title: string;
@@ -80,7 +82,7 @@ export default function Live() {
       <div className="mb-12 md:mb-24">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase mb-4">
-            Feel the magic of the stage
+            {t.live.label}
           </p>
         </Reveal>
         <Reveal>
@@ -88,7 +90,7 @@ export default function Live() {
             className="text-[12vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] tracking-tighter uppercase"
             style={{ textShadow: "0px 0px 40px rgba(255,255,255,0.4)" }}
           >
-            LIVE PERFORMANCES
+            {t.live.heading}
           </h2>
         </Reveal>
       </div>

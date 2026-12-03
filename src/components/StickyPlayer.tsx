@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAudioPlayer } from "@/context/AudioPlayerContext";
+import { useI18n } from "@/context/I18nContext";
 
 const formatTime = (seconds: number) => {
   if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
@@ -26,6 +27,7 @@ export default function StickyPlayer() {
     closeStickyPlayer,
     hasActivePlayback,
   } = useAudioPlayer();
+  const { t } = useI18n();
 
   const progressPercentage = duration > 0 ? (progress / duration) * 100 : 0;
 
@@ -37,13 +39,13 @@ export default function StickyPlayer() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed z-50 bottom-4 left-4 right-4 md:bottom-6 md:right-6 md:left-auto md:w-full md:max-w-[420px] bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden flex items-center p-3 gap-3 pr-8"
+          className="fixed z-50 bottom-4 start-4 end-4 md:bottom-6 md:end-6 md:start-auto md:w-full md:max-w-[420px] bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden flex items-center p-3 gap-3 pe-8"
         >
           {/* Close Button */}
           <button
             onClick={closeStickyPlayer}
-            className="absolute top-2 right-2 text-gray-400 hover:text-white p-1 transition-colors z-10"
-            aria-label="Close"
+            className="absolute top-2 end-2 text-gray-400 hover:text-white p-1 transition-colors z-10"
+            aria-label={t.common.close}
           >
             <svg
               width="16"
@@ -76,11 +78,14 @@ export default function StickyPlayer() {
               {currentSong.title}
             </div>
             <div className="text-gray-400 text-xs truncate mb-2">
-              {currentSong.artist}
+              {t.music.featured}
             </div>
 
-            {/* Progress Bar */}
-            <div className="flex items-center gap-2 w-full text-[10px] text-gray-500 font-medium">
+            {/* Progress Bar — left-to-right in every language */}
+            <div
+              dir="ltr"
+              className="flex items-center gap-2 w-full text-[10px] text-gray-500 font-medium"
+            >
               <span>{formatTime(progress)}</span>
               <div className="relative flex-1 h-[4px] bg-white/10 rounded-full cursor-pointer hover:h-[6px] transition-all group">
                 <input
@@ -91,7 +96,7 @@ export default function StickyPlayer() {
                   value={progress}
                   onChange={(e) => handleSeek(parseFloat(e.target.value))}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                  aria-label="Seek progress"
+                  aria-label={t.music.seek}
                 />
                 <div
                   className="absolute top-0 left-0 h-full bg-red-600 rounded-full pointer-events-none"
@@ -108,11 +113,14 @@ export default function StickyPlayer() {
           </div>
 
           {/* Controls */}
-          <div className="flex items-center gap-2 md:gap-3 flex-shrink-0 pr-1">
+          <div
+            dir="ltr"
+            className="flex items-center gap-2 md:gap-3 flex-shrink-0 pr-1"
+          >
             <button
               onClick={handlePrev}
               className="text-gray-400 hover:text-white p-1 transition-colors"
-              aria-label="Previous track"
+              aria-label={t.music.previous}
             >
               <svg
                 width="16"
@@ -126,7 +134,7 @@ export default function StickyPlayer() {
             <button
               onClick={togglePlay}
               className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-red-600 hover:text-white hover:scale-105 transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-white/50"
-              aria-label={isPlaying ? "Pause" : "Play"}
+              aria-label={isPlaying ? t.music.pause : t.music.play}
             >
               {isPlaying ? (
                 <svg
@@ -152,7 +160,7 @@ export default function StickyPlayer() {
             <button
               onClick={handleNext}
               className="text-gray-400 hover:text-white p-1 transition-colors"
-              aria-label="Next track"
+              aria-label={t.music.next}
             >
               <svg
                 width="16"

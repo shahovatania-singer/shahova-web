@@ -10,6 +10,9 @@ import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { useRevealArmed } from "@/hooks/useRevealArmed";
+import { useI18n } from "@/context/I18nContext";
+import type { FormatCopy, FormatId } from "@/i18n/types";
+import { cn } from "@/lib/utils";
 
 /**
  * Below `lg` the list and the photo can't sit side by side, so instead of the
@@ -136,201 +139,110 @@ function moveInto(host: HTMLElement, slot: HTMLElement) {
   if (wasPlaying) video.play().catch(() => {});
 }
 
-const FORMATS = [
+/**
+ * The media for each format. The words — the row's title and subtitle and
+ * everything in the MORE popup — are in the dictionaries under `format.items`.
+ * `sectionGap` is the space between the popup's sub-sections.
+ */
+const FORMATS: {
+  id: FormatId;
+  thumbnail: string;
+  mainImage: string;
+  video: string;
+  sectionGap: string;
+}[] = [
   {
     id: "solo",
-    title: "Solo",
-    subtitle: "One Voice",
     thumbnail: "/image/Solo.webp",
     mainImage: "/image/Solo.webp",
     video: "/video/format/SOLO.mp4",
-    details: (
-      <>
-        <p className="text-red-600 uppercase tracking-widest text-sm font-semibold mb-2">
-          Live Elegance
-        </p>
-        <h3 className="text-4xl md:text-5xl font-black text-white mb-8 leading-[0.85] tracking-tighter uppercase">
-          SOLO
-        </h3>
-        <p className="mb-4 text-gray-300 leading-relaxed text-lg">
-          As a solo performer, I provide live entertainment for a wide range of
-          events and occasions.
-        </p>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          My repertoire includes Jazz, Soul, Pop, Latin, Disco and world-famous
-          hits.
-          <br />
-          Performing live at restaurants, private events, weddings, corporate
-          events, and special occasions.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Solo Show
-        </h4>
-        <p className="mb-6 text-gray-300 leading-relaxed text-lg">
-          A complete vocal performance tailored to your event, audience, and
-          atmosphere. I create a personalized program and perform with
-          high-quality backing tracks.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Guest Vocalist
-        </h4>
-        <p className="mb-6 text-gray-300 leading-relaxed text-lg">
-          Available as a guest vocalist for concert programs, orchestras, and
-          live bands, adding a professional vocal performance to larger musical
-          projects.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Studio Work
-        </h4>
-        <p className="text-gray-300 leading-relaxed text-lg">
-          I also work as a studio vocalist for recording projects,
-          collaborations, and original music productions.
-        </p>
-      </>
-    ),
+    sectionGap: "mb-6",
   },
   {
     id: "duo",
-    title: "Duo",
-    subtitle: "Vocals & Violin",
     thumbnail: "/image/Duo.webp",
     mainImage: "/image/Duo.webp",
     video: "/video/format/DUO.mp4",
-    details: (
-      <>
-        <p className="text-red-600 uppercase tracking-widest text-sm font-semibold mb-2">
-          Duo Performance — Vocal + Violin
-        </p>
-        <h3 className="text-4xl md:text-5xl font-black text-white mb-8 leading-[0.85] tracking-tighter uppercase">
-          DUO
-        </h3>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          Our duo combines live vocals with high-quality music arrangements and
-          the beautiful sound of the violin, creating a stylish, elegant, and
-          welcoming atmosphere for your guests.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Our repertoire includes:
-        </h4>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          Jazz, Soul, Pop, Lounge, Latino, and internationally loved classics,
-          carefully selected to complement the atmosphere while making every
-          event feel memorable and unique.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          This format is perfect for:
-        </h4>
-        <p className="text-gray-300 leading-relaxed text-lg">
-          wedding receptions and guest welcomes, cocktail hours, wine evenings,
-          lounge cafés, fine dining restaurants, museums, art galleries, private
-          celebrations, corporate events, hotel lounges, boutique venues, and
-          other sophisticated occasions.
-        </p>
-      </>
-    ),
+    sectionGap: "mb-8",
   },
   {
     id: "trio",
-    title: "Trio",
-    subtitle: "Vocals & Percussion",
     thumbnail: "/image/Trio.webp",
     mainImage: "/image/Trio.webp",
     video: "/video/format/TRIO.mp4",
-    details: (
-      <>
-        <p className="text-red-600 uppercase tracking-widest text-sm font-semibold mb-2">
-          Trio — Vocal, Piano, Violin & Percussion
-        </p>
-        <h3 className="text-4xl md:text-5xl font-black text-white mb-8 leading-[0.85] tracking-tighter uppercase">
-          TRIO
-        </h3>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          Golden notes Trio is an elegant blend of live vocals, piano, violin,
-          and percussion instruments (congas, cajón, and more), creating a
-          refined and unforgettable musical experience.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          The repertoire:
-        </h4>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          Bossa Nova, Jazz, Swing, Pop, Latin and Lounge favorites.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Perfect for:
-        </h4>
-        <p className="text-gray-300 leading-relaxed text-lg">
-          restaurants, cafés, bars, and venues looking for sophisticated
-          background music with a warm and elegant vibe.
-        </p>
-      </>
-    ),
+    sectionGap: "mb-8",
   },
   {
     id: "full-band",
-    title: "Full Band",
-    subtitle: "Grand Performance",
     thumbnail: "/image/Full BandF.webp",
     mainImage: "/image/Full BandF.webp",
     video: "/video/format/FULL BAND.mp4",
-    details: (
-      <>
-        <p className="text-red-600 uppercase tracking-widest text-sm font-semibold mb-2">
-          Experience
-        </p>
-        <h3 className="text-4xl md:text-5xl font-black text-white mb-8 leading-[0.85] tracking-tighter uppercase">
-          FULL BAND
-        </h3>
-        <p className="mb-4 text-gray-300 leading-relaxed text-lg">
-          A powerful, high-energy live show featuring a full professional band,
-          designed for complete concert programs and unforgettable live
-          entertainment, delivering a rich, dynamic sound, strong stage
-          presence, and an engaging performance that keeps audiences entertained
-          from beginning to end.
-        </p>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          This format creates an exciting atmosphere where guests can dance,
-          sing along, and fully enjoy the energy and vibe of live music.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Line-up:
-        </h4>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          Vocals • Piano • Guitar • Bass • Drums
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          The repertoire:
-        </h4>
-        <p className="mb-8 text-gray-300 leading-relaxed text-lg">
-          combines internationally loved hits with original music, featuring
-          Pop, Dance, Funk, Soul, Disco, Latino, Jazz, and modern chart
-          favorites.
-        </p>
-
-        <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
-          Perfect for:
-        </h4>
-        <p className="text-gray-300 leading-relaxed text-lg">
-          large-scale events, weddings, festivals, corporate events, city
-          celebrations, private parties, hotel entertainment, restaurants,
-          clubs, and concert venues.
-        </p>
-      </>
-    ),
+    sectionGap: "mb-8",
   },
 ];
 
+/** Renders a "\n" in dictionary text as a line break. */
+function Lines({ text }: { text: string }) {
+  return text.split("\n").map((line, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <br />}
+      {line}
+    </React.Fragment>
+  ));
+}
+
+function FormatDetails({
+  copy,
+  sectionGap,
+}: {
+  copy: FormatCopy;
+  sectionGap: string;
+}) {
+  return (
+    <>
+      <p className="text-red-600 uppercase tracking-widest text-sm font-semibold mb-2">
+        {copy.kicker}
+      </p>
+      {/* Russian headings ("СОЛЬНОЕ ВЫСТУПЛЕНИЕ") are wider than the popup on
+          a phone: a step smaller there, and hyphenated if still too wide. */}
+      <h3 className="text-4xl md:text-5xl max-sm:[&:lang(ru)]:text-[2rem] hyphens-auto font-black text-white mb-8 leading-[0.85] tracking-tighter uppercase">
+        {copy.heading}
+      </h3>
+      {copy.intro.map((text, i) => (
+        <p
+          key={i}
+          className={cn(
+            "text-gray-300 leading-relaxed text-lg",
+            i < copy.intro.length - 1 ? "mb-4" : "mb-8",
+          )}
+        >
+          <Lines text={text} />
+        </p>
+      ))}
+      {copy.sections.map((section, i) => (
+        <React.Fragment key={i}>
+          <h4 className="text-white font-bold text-xl mb-3 uppercase tracking-wide">
+            {section.heading}
+          </h4>
+          <p
+            className={cn(
+              "text-gray-300 leading-relaxed text-lg",
+              i < copy.sections.length - 1 && sectionGap,
+            )}
+          >
+            {section.body}
+          </p>
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
 export default function Format() {
+  const { t, dir } = useI18n();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selected = FORMATS[selectedIndex];
+  const selectedCopy = t.format.items[selected.id];
 
   const [activePopup, setActivePopup] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -443,7 +355,7 @@ export default function Format() {
       {/* Top Label */}
       <Reveal className="mb-6">
         <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase">
-          DESIGNED FOR EVERY VISION
+          {t.format.label}
         </p>
       </Reveal>
 
@@ -453,7 +365,7 @@ export default function Format() {
           className="text-[12vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] tracking-tighter uppercase"
           style={{ textShadow: "0px 0px 40px rgba(255,255,255,0.4)" }}
         >
-          SHOW FORMAT
+          {t.format.heading}
         </h2>
       </Reveal>
 
@@ -469,6 +381,7 @@ export default function Format() {
         <div className="w-full lg:w-[35%] flex flex-col gap-4 [overflow-anchor:none]">
           {FORMATS.map((format, index) => {
             const isSelected = index === selectedIndex;
+            const copy = t.format.items[format.id];
 
             return (
               // Wrapped rather than made the Reveal itself: the row has its
@@ -490,7 +403,7 @@ export default function Format() {
                     >
                       <Image
                         src={format.thumbnail}
-                        alt={format.title}
+                        alt={copy.title}
                         fill
                         sizes="(max-width: 768px) 64px, 96px"
                         className="object-cover"
@@ -504,13 +417,15 @@ export default function Format() {
                           isSelected ? "text-white" : "text-gray-400"
                         }`}
                       >
-                        {format.title}
+                        {copy.title}
                       </span>
 
                       {isSelected && (
-                        <div className="flex items-center justify-between mt-2 md:mt-3 md:pr-4">
+                        // Wraps: a long translated subtitle pushes MORE onto
+                        // its own line instead of out of the row.
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-2 md:mt-3 md:pe-4">
                           <span className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase">
-                            {format.subtitle}
+                            {copy.subtitle}
                           </span>
                           <button
                             onClick={(e) => {
@@ -520,7 +435,7 @@ export default function Format() {
                             // className="text-xs md:text-lg font-medium tracking-widest text-white hover:text-red-600 transition-colors cursor-pointer flex-shrink-0"
                             className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase hover:text-red-600 transition-colors cursor-pointer flex-shrink-0"
                           >
-                            MORE
+                            {t.format.more}
                           </button>
                         </div>
                       )}
@@ -542,7 +457,7 @@ export default function Format() {
                           <div className="relative w-full aspect-[4/3] max-h-[70svh] overflow-hidden bg-zinc-900">
                             <Image
                               src={format.mainImage}
-                              alt={format.title}
+                              alt={copy.title}
                               fill
                               sizes="100vw"
                               className="object-cover object-[center_30%]"
@@ -562,8 +477,10 @@ export default function Format() {
           })}
         </div>
 
-        {/* Right Column - Image Stack (side-by-side layout only) */}
-        <Reveal className="relative hidden lg:block lg:w-[55%] flex-shrink-0 pr-12">
+        {/* Right Column - Image Stack (side-by-side layout only). The cards
+            behind fan out away from the list: rightward, or leftward in
+            right-to-left, where the list sits on the right. */}
+        <Reveal className="relative hidden lg:block lg:w-[55%] flex-shrink-0 pe-12">
           {FORMATS.map((format, i) => {
             // Queue order: whatever plays next sits directly behind the front.
             const index =
@@ -576,21 +493,21 @@ export default function Format() {
                 layout
                 initial={false}
                 animate={{
-                  x: index * 32, // Shift right
+                  x: index * 32 * (dir === "rtl" ? -1 : 1),
                   zIndex: 30 - index * 10,
                   opacity: isFront ? 1 : 0.8 - index * 0.2,
                 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 className={`absolute inset-0 bottom-0 overflow-hidden shadow-[0px_0px_50px_rgba(0,0,0,0.5)] bg-zinc-900 ${
                   !isFront
-                    ? "border-l-[4px] border-black grayscale mix-blend-luminosity"
+                    ? "border-s-[4px] border-black grayscale mix-blend-luminosity"
                     : ""
                 }`}
-                style={{ right: "48px" }} // Make room for the shifted back elements
+                style={{ insetInlineEnd: "48px" }} // Make room for the shifted back elements
               >
                 <Image
                   src={format.mainImage}
-                  alt={format.title}
+                  alt={t.format.items[format.id].title}
                   fill
                   sizes="55vw"
                   className="object-cover"
@@ -612,7 +529,7 @@ export default function Format() {
         createPortal(
           <FormatVideo
             src={selected.video}
-            label={selected.title}
+            label={selectedCopy.title}
             active={active}
             paused={paused}
             onPausedChange={setPaused}
@@ -644,8 +561,8 @@ export default function Format() {
                 >
                   <button
                     onClick={() => setActivePopup(null)}
-                    className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors p-2"
-                    aria-label="Close"
+                    className="absolute top-4 end-4 text-gray-500 hover:text-white transition-colors p-2"
+                    aria-label={t.common.close}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -663,8 +580,14 @@ export default function Format() {
                     </svg>
                   </button>
 
-                  <div className="mt-2 pr-4">
-                    {FORMATS.find((f) => f.id === activePopup)?.details}
+                  <div className="mt-2 pe-4">
+                    {FORMATS.filter((f) => f.id === activePopup).map((f) => (
+                      <FormatDetails
+                        key={f.id}
+                        copy={t.format.items[f.id]}
+                        sectionGap={f.sectionGap}
+                      />
+                    ))}
                   </div>
                 </motion.div>
               </motion.div>

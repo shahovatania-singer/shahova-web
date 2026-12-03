@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { useI18n } from "@/context/I18nContext";
 
 interface CustomVideoPlayerProps {
   url: string;
@@ -27,6 +28,7 @@ export default function CustomVideoPlayer({
   isVertical,
   imageUrl,
 }: CustomVideoPlayerProps) {
+  const { t } = useI18n();
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(1);
@@ -113,8 +115,10 @@ export default function CustomVideoPlayer({
   };
 
   return (
+    // A media player keeps its left-to-right layout in Hebrew too.
     <div
       id="video-player-wrapper"
+      dir="ltr"
       className="relative flex items-center justify-center overflow-hidden group/wrapper bg-black"
     >
       {/* Loading Indicator */}
@@ -154,7 +158,7 @@ export default function CustomVideoPlayer({
           <button
             onClick={onClose}
             className="w-12 h-12 flex items-center justify-center rounded-full bg-black/20 transition-colors text-white hover:text-red-600 pointer-events-auto shadow-lg"
-            aria-label="Close video"
+            aria-label={t.player.close}
           >
             <svg
               width="24"
@@ -178,6 +182,7 @@ export default function CustomVideoPlayer({
             <button
               className="w-24 h-24 flex items-center justify-center rounded-full bg-red-600/90 text-white shadow-[0_0_40px_rgba(220,38,38,0.6)] pointer-events-auto hover:scale-110 transition-transform backdrop-blur-sm"
               onClick={handlePlayPause}
+              aria-label={t.player.play}
             >
               <svg
                 width="36"
@@ -203,6 +208,7 @@ export default function CustomVideoPlayer({
               step="any"
               value={played}
               onChange={handleSeekChange}
+              aria-label={t.player.seek}
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
             />
             {/* Filled Progress */}
@@ -222,6 +228,7 @@ export default function CustomVideoPlayer({
             <div className="flex items-center gap-6">
               <button
                 onClick={handlePlayPause}
+                aria-label={playing ? t.player.pause : t.player.play}
                 className="hover:text-red-500 transition-colors"
               >
                 {playing ? (
@@ -252,6 +259,7 @@ export default function CustomVideoPlayer({
 
               <button
                 onClick={handleMute}
+                aria-label={muted ? t.player.unmute : t.player.mute}
                 className="hover:text-red-500 transition-colors"
               >
                 {muted ? (
@@ -294,6 +302,7 @@ export default function CustomVideoPlayer({
             <div>
               <button
                 onClick={handleToggleFullscreen}
+                aria-label={t.player.fullscreen}
                 className="hover:text-red-500 transition-colors"
               >
                 <svg

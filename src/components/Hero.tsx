@@ -1,5 +1,6 @@
 import React from "react";
 import Carousel from "@/components/Carousel";
+import Text from "@/components/Text";
 
 export default function Hero() {
   return (
@@ -27,7 +28,7 @@ export default function Hero() {
       <div className="mb-auto w-full flex flex-col items-center">
         <Carousel />
         <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase -mt-4 text-center relative z-30">
-          CLICK ANY CARD TO PLAY
+          <Text id="hero.hint" />
         </p>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
 import { StarsBackground } from "./StarsBackground";
+import { useI18n } from "@/context/I18nContext";
 
 const words = ["Hello", "Привет", "שלום"];
 
@@ -12,6 +13,7 @@ interface LoadingProps {
 }
 
 export default function Loading({ onComplete }: LoadingProps) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const [isExiting, setIsExiting] = useState(false);
@@ -103,7 +105,10 @@ export default function Loading({ onComplete }: LoadingProps) {
   if (isFinished) return null;
 
   return (
+    // A fixed composition (portrait, greeting offset to its right) that stays
+    // the same in every language, Hebrew included.
     <motion.div
+      dir="ltr"
       variants={slideUp}
       initial="initial"
       animate={isExiting ? "exit" : "initial"}
@@ -178,7 +183,7 @@ export default function Loading({ onComplete }: LoadingProps) {
             <div className="relative w-full h-full">
               <Image
                 src="/image/artist.webp"
-                alt="Artist"
+                alt={t.common.artistPhoto}
                 fill
                 className="object-contain"
                 priority

@@ -300,8 +300,12 @@ export default function Carousel() {
 
   return (
     <>
+      {/* Always left-to-right: the loop below positions the track with a
+          negative translateX from its left edge, which in a right-to-left
+          box would start from the wrong side. */}
       <div
         ref={containerRef}
+        dir="ltr"
         className="relative w-full max-w-[100vw] overflow-hidden mt-12 py-10 touch-pan-y select-none"
         style={{
           clipPath: clipPathD ? `path('${clipPathD}')` : "none",

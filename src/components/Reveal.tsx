@@ -43,7 +43,14 @@ function inReadingOrder(
 ) {
   const rowA = Math.round(a.boundingClientRect.top);
   const rowB = Math.round(b.boundingClientRect.top);
-  return rowA - rowB || a.boundingClientRect.left - b.boundingClientRect.left;
+  // Within a row, Hebrew reads from the right.
+  const rtl = document.documentElement.dir === "rtl";
+  return (
+    rowA - rowB ||
+    (rtl
+      ? b.boundingClientRect.right - a.boundingClientRect.right
+      : a.boundingClientRect.left - b.boundingClientRect.left)
+  );
 }
 
 function handleEntries(entries: IntersectionObserverEntry[]) {

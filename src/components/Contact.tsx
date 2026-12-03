@@ -1,5 +1,6 @@
 import React from "react";
 import Reveal from "./Reveal";
+import Text from "./Text";
 
 export default function Contact() {
   return (
@@ -10,7 +11,7 @@ export default function Contact() {
       {/* Top Label */}
       <Reveal className="mb-6">
         <p className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase">
-          CONTACT
+          <Text id="contact.label" />
         </p>
       </Reveal>
 
@@ -20,7 +21,7 @@ export default function Contact() {
           className="text-[12vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] tracking-tighter uppercase"
           style={{ textShadow: "0px 0px 40px rgba(255,255,255,0.4)" }}
         >
-          GET IN TOUCH!
+          <Text id="contact.heading" />
         </h2>
       </Reveal>
 
@@ -68,13 +69,12 @@ export default function Contact() {
             <a
               href="mailto:shahova.tania20@gmail.com"
               className="group flex items-center gap-4 text-white hover:text-red-600 transition-colors duration-300"
-              aria-label="Email"
             >
               <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
               </svg>
               <span className="text-xl md:text-2xl font-semibold uppercase tracking-wider">
-                Email
+                <Text id="contact.email" />
               </span>
             </a>
           </Reveal>
