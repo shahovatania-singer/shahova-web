@@ -161,7 +161,7 @@ export const ru: Dictionary = {
   },
 
   music: {
-    label: "Услышьте её историю",
+    label: "Услышьте мою историю",
     heading: "Музыка",
     featured: "Активный трек",
     seek: "Перемотка",

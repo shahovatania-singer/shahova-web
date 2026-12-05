@@ -169,7 +169,7 @@ export const en: Dictionary = {
   },
 
   music: {
-    label: "Listen to her journey",
+    label: "Listen to my journey",
     heading: "Music",
     featured: "Featured Track",
     seek: "Seek progress",
