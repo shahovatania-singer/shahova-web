@@ -412,8 +412,12 @@ export default function Format() {
 
                     {/* Text Content */}
                     <div className="flex flex-col flex-1 justify-center min-w-0">
+                      {/* Beside the photos the list is 35% wide, which leaves
+                          the title 180px at 1024px. "FULL BAND" needs 189px
+                          at 36px, so on narrow desktops the size follows the
+                          viewport (3.2vw) and is back to 36px from 1125px. */}
                       <span
-                        className={`text-2xl md:text-4xl font-black leading-[0.85] tracking-tighter uppercase transition-colors truncate ${
+                        className={`text-2xl md:text-4xl lg:text-[length:min(3.2vw,2.25rem)] font-black leading-[0.85] tracking-tighter uppercase transition-colors truncate ${
                           isSelected ? "text-white" : "text-gray-400"
                         }`}
                       >

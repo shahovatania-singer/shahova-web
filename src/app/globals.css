@@ -3,12 +3,13 @@
 :root {
   --background: #0a0a0a;
   --foreground: #ededed;
+  --font-text: Arial, Helvetica, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-text);
   overflow-x: hidden;
 }
 
@@ -47,6 +48,46 @@ section[id] {
     .tracking-widest
   ):lang(he):not([data-language-switcher] *) {
   letter-spacing: 0.04em;
+}
+
+/*
+  Hebrew where English is in capitals. Arial draws its Hebrew letters about as
+  tall as Latin lowercase (0.53em, against an x-height of 0.52em and a cap
+  height of 0.72em). Beside English running text that is a match, so body copy
+  is left alone. But wherever the English is set in capitals (labels, nav,
+  subtitles, headings) the Hebrew came out about a third smaller.
+
+  "Hebrew Caps" is Arial's own Hebrew drawn 20% larger. Its unicode-range is
+  the Hebrew block only, so Latin names, digits and punctuation on the same
+  line keep their size, and the layout keeps its em-based spacing. Apple
+  systems carry this design as "Arial Hebrew", Windows inside Arial; Android
+  has Noto Sans Hebrew instead. Where none of them is installed the face is
+  skipped and the Hebrew renders at its plain size.
+*/
+@font-face {
+  font-family: "Hebrew Caps";
+  src:
+    local("Arial Hebrew"), local("ArialHebrew"), local("Arial"),
+    local("ArialMT"), local("Noto Sans Hebrew"),
+    local("NotoSansHebrew-Regular");
+  font-weight: 100 500;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  size-adjust: 120%;
+}
+
+@font-face {
+  font-family: "Hebrew Caps";
+  src:
+    local("Arial Hebrew Bold"), local("ArialHebrew-Bold"), local("Arial Bold"),
+    local("Arial-BoldMT"), local("Noto Sans Hebrew Bold"),
+    local("NotoSansHebrew-Bold");
+  font-weight: 600 900;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  size-adjust: 120%;
+}
+
+.uppercase:lang(he) {
+  font-family: "Hebrew Caps", var(--font-text);
 }
 
 @layer utilities {
