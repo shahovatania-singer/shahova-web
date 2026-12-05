@@ -58,7 +58,7 @@ export const ru: Dictionary = {
   },
 
   format: {
-    label: "Создано для воплощения любой идеи",
+    label: "Воплощение любой идеи",
     heading: "Форматы шоу",
     more: "Детали",
     items: {
