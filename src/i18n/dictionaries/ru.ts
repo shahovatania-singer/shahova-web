@@ -1,7 +1,38 @@
 import type { Dictionary } from "../types";
 
 export const ru: Dictionary = {
-  meta: { description: "Музыка" },
+  meta: {
+    title: "SHAHOVA — певица на свадьбу и мероприятия в Хайфе, Израиль",
+    description:
+      "Живая музыка на свадьбу, частное или корпоративное мероприятие в Хайфе и по всему Израилю: соло, дуэт со скрипкой, трио или кавер-бэнд. Пишите SHAHOVA!",
+    ogImageAlt: "SHAHOVA поёт на сцене",
+    jobTitle: "Певица и автор песен",
+    serviceType: "Живая музыка на свадьбы и мероприятия",
+    city: "Хайфа",
+    country: "Израиль",
+    video: {
+      clip: {
+        name: "{title} — клип SHAHOVA",
+        description:
+          "Клип «{title}» — SHAHOVA, певица и автор песен. Живая музыка на свадьбах и мероприятиях в Хайфе и по всему Израилю.",
+      },
+      live: {
+        name: "{title} — SHAHOVA, живое выступление",
+        description:
+          "{title}: живое выступление SHAHOVA. Живая музыка на свадьбу, частное или корпоративное мероприятие в Хайфе и по всему Израилю.",
+      },
+      showreel: {
+        name: "{title}",
+        description:
+          "Подборка каверов в исполнении SHAHOVA: джаз, соул, поп и латино для свадеб и мероприятий в Хайфе и по всему Израилю.",
+      },
+      format: {
+        name: "{title} — живое шоу SHAHOVA",
+        description: "{text}",
+      },
+    },
+    award: "Песня заняла первое место на London Songwriting Competition 2025.",
+  },
 
   nav: {
     about: "О себе",
@@ -53,7 +84,7 @@ export const ru: Dictionary = {
         "Каждое выступление я тщательно адаптирую к формату, настроению и атмосфере мероприятия, создавая особенный музыкальный опыт, который объединяет людей и оставляет тёплые воспоминания надолго после того, как прозвучит финальная нота.",
       ],
     ],
-    photoAlt: "Фотография артистки",
+    photoAlt: "SHAHOVA, певица и автор песен",
     awardAlt: "Награда London Songwriting Competition",
   },
 
@@ -199,7 +230,7 @@ export const ru: Dictionary = {
   gallery: {
     label: "Запечатлённые мгновения",
     heading: "Галерея",
-    photo: "Фото {n} из галереи",
+    photo: "Певица SHAHOVA — фото {n}",
     previous: "Предыдущее фото",
     next: "Следующее фото",
   },

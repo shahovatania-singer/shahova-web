@@ -30,7 +30,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/shahova_singer/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-3 text-red-600 hover:text-white transition-colors group p-2 md:p-0"

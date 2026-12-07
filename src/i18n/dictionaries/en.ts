@@ -1,7 +1,38 @@
 import type { Dictionary } from "../types";
 
 export const en: Dictionary = {
-  meta: { description: "Music" },
+  meta: {
+    title: "SHAHOVA — Singer for Weddings & Events in Haifa, Israel",
+    description:
+      "Live music for weddings, private parties and corporate events in Haifa and across Israel: solo singer, duo with violin, trio or full band. Contact SHAHOVA.",
+    ogImageAlt: "SHAHOVA singing live on stage",
+    jobTitle: "Singer and songwriter",
+    serviceType: "Live music for weddings and events",
+    city: "Haifa",
+    country: "Israel",
+    video: {
+      clip: {
+        name: "{title} — SHAHOVA music video",
+        description:
+          "Music video for “{title}” by SHAHOVA, a singer and songwriter performing live at weddings and events in Haifa and across Israel.",
+      },
+      live: {
+        name: "{title} — SHAHOVA live",
+        description:
+          "{title}: SHAHOVA live on stage. Live music for weddings, private parties and corporate events in Haifa and across Israel.",
+      },
+      showreel: {
+        name: "{title}",
+        description:
+          "A showreel of cover songs sung by SHAHOVA: jazz, soul, pop and Latin hits for weddings and events in Haifa and across Israel.",
+      },
+      format: {
+        name: "{title} — SHAHOVA live show",
+        description: "{text}",
+      },
+    },
+    award: "The song won 1st Place at the London Songwriting Competition 2025.",
+  },
 
   nav: {
     about: "About",
@@ -62,7 +93,7 @@ export const en: Dictionary = {
         "Every performance is thoughtfully tailored to the atmosphere of the occasion, creating an elegant musical experience that brings people together and leaves lasting memories long after the final note.",
       ],
     ],
-    photoAlt: "About the artist",
+    photoAlt: "SHAHOVA, singer and songwriter",
     awardAlt: "London Songwriting Competition Award",
   },
 
@@ -207,7 +238,7 @@ export const en: Dictionary = {
   gallery: {
     label: "Captured moments",
     heading: "Gallery",
-    photo: "Gallery photo {n}",
+    photo: "Singer SHAHOVA — photo {n}",
     previous: "Previous photo",
     next: "Next photo",
   },

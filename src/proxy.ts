@@ -30,7 +30,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next's own files and anything with an extension: everything in
-  // public/ (images, video, audio, the logo) and the favicon.
-  matcher: ["/((?!_next/|.*\\..*).*)"],
+  // Skip Next's own files, Vercel's (/_vercel/insights/view is where Web
+  // Analytics sends page views; redirecting it would lose them), and anything
+  // with an extension: everything in public/ (images, video, audio, the logo),
+  // the favicon, robots.txt and sitemap.xml.
+  matcher: ["/((?!_next/|_vercel/|.*\\..*).*)"],
 };

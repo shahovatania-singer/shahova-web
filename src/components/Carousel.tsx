@@ -3,88 +3,9 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import VideoModal from "./VideoModal";
+import { HERO_VIDEOS } from "@/constants/videos";
 
-const items = [
-  // New version
-  {
-    id: 1,
-    title: "Summer in Hawaii",
-    image: "/image/Summer in Hawaii clip.webp",
-    video: "/video/Summer in Hawaii clip.mp4",
-  },
-  {
-    id: 2,
-    title: "Hypnotize",
-    image: "/image/Hypnotize clip.webp",
-    video: "/video/Hypnotize clip.mp4",
-  },
-  {
-    id: 3,
-    title: "Moonlight",
-    image: "/image/Moonlight.webp",
-    video: "/video/Moonlight.mp4",
-  },
-  {
-    id: 4,
-    title: "Весняним дощем",
-    image: "/image/Весняним дощем clip.webp",
-    video: "/video/Весняним дощем clip.mp4",
-  },
-  {
-    id: 5,
-    title: "Haifa, Haifa",
-    image: "/image/Haifa, Haifa clip.webp",
-    video: "/video/Haifa, Haifa clip.mp4",
-  },
-  {
-    id: 6,
-    title: "Cover songs by SHAHOVA",
-    image: "/image/Cover songs by SHAHOVA clip.webp",
-    video: "/video/Cover songs by SHAHOVA clip.mp4",
-  },
-  {
-    id: 7,
-    title: "Tainted Love",
-    image: "/image/Tainted Love clip.webp",
-    video: "/video/Tainted Love clip.mp4",
-  },
-  {
-    id: 8,
-    title: "Parlo miro",
-    image: "/image/Parlo miro clip.webp",
-    video: "/video/Parlo Miro clip.mp4",
-  },
-  {
-    id: 9,
-    title: "All I want for Christmas",
-    image: "/image/All I want for Christmas clip.webp",
-    video: "/video/All I want for Christmas clip.mp4",
-  },
-  {
-    id: 10,
-    title: "Birthday Party",
-    image: "/image/Birthday Party clip.webp",
-    video: "/video/Birthday Party clip.mp4",
-  },
-  {
-    id: 11,
-    title: "Stolen Dance",
-    image: "/image/Stolen Dance clip.webp",
-    video: "/video/Stolen Dance clip.mp4",
-  },
-  {
-    id: 12,
-    title: "Too Loud",
-    image: "/image/Too Loud.webp",
-    video: "/video/Too Loud.mp4",
-  },
-  {
-    id: 13,
-    title: "Summer",
-    image: "/image/Summer clip.webp",
-    video: "/video/Summer clip.mp4",
-  },
-];
+const items = HERO_VIDEOS;
 
 export default function Carousel() {
   const [selectedVideo, setSelectedVideo] = useState<{

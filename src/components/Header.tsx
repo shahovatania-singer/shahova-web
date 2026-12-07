@@ -55,7 +55,7 @@ export default function Header() {
           >
             <img
               src="/assets/logo.svg"
-              alt="DGC Logo"
+              alt="SHAHOVA"
               className="h-8 object-contain"
             />
           </a>

@@ -10,7 +10,38 @@ import type { Dictionary } from "../types";
   ג׳אז, לאונג׳.
 */
 export const he: Dictionary = {
-  meta: { description: "מוזיקה" },
+  meta: {
+    title: "SHAHOVA — זמרת לחתונות ולאירועים בחיפה ובכל הארץ",
+    description:
+      "מוזיקה חיה לחתונות, לאירועים פרטיים ולאירועי חברה בחיפה ובכל הארץ: זמרת סולו, דואט עם כינור, טריו או להקה מלאה. ג׳אז, סול, פופ ולטינו. צרו קשר עם SHAHOVA.",
+    ogImageAlt: "SHAHOVA שרה על הבמה",
+    jobTitle: "זמרת ויוצרת",
+    serviceType: "מוזיקה חיה לחתונות ולאירועים",
+    city: "חיפה",
+    country: "ישראל",
+    video: {
+      clip: {
+        name: "{title} — הקליפ של SHAHOVA",
+        description:
+          "הקליפ {title} של SHAHOVA — זמרת ויוצרת המופיעה בחתונות ובאירועים בחיפה ובכל הארץ.",
+      },
+      live: {
+        name: "{title} — SHAHOVA בהופעה חיה",
+        description:
+          "{title}: SHAHOVA בהופעה חיה. מוזיקה חיה לחתונות, לאירועים פרטיים ולאירועי חברה בחיפה ובכל הארץ.",
+      },
+      showreel: {
+        name: "{title}",
+        description:
+          "מבחר שירי קאבר בביצוע SHAHOVA: ג׳אז, סול, פופ ולטינו לחתונות ולאירועים בחיפה ובכל הארץ.",
+      },
+      format: {
+        name: "{title} — הופעה חיה של SHAHOVA",
+        description: "{text}",
+      },
+    },
+    award: "השיר זכה במקום הראשון בתחרות London Songwriting Competition 2025.",
+  },
 
   nav: {
     about: "אודות",
@@ -68,7 +99,7 @@ export const he: Dictionary = {
         "כל הופעה נבנית בקפידה ובהתאמה לאופי האירוע, לאווירה ולקהל, במטרה ליצור חוויה מוזיקלית מיוחדת שמחברת בין אנשים ומשאירה זיכרונות יפים גם הרבה אחרי שהצליל האחרון מסתיים.",
       ],
     ],
-    photoAlt: "תמונה של האמנית",
+    photoAlt: "SHAHOVA, זמרת ויוצרת",
     awardAlt: "פרס London Songwriting Competition",
   },
 
@@ -214,7 +245,7 @@ export const he: Dictionary = {
   gallery: {
     label: "רגעים שנשמרו בעדשה",
     heading: "גלריה",
-    photo: "תמונה {n} מהגלריה",
+    photo: "הזמרת SHAHOVA — תמונה {n}",
     previous: "התמונה הקודמת",
     next: "התמונה הבאה",
   },

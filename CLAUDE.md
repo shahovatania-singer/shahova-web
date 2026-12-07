@@ -22,13 +22,13 @@ There is no test framework in this project — verify changes by running the dev
 
 ## What this is
 
-A single-page marketing/portfolio site for the musician SHAHOVA. Next.js 16 App Router, React 19, Tailwind v4, framer-motion. Everything is static: no API routes, no database, no env vars, no data fetching. All content is hardcoded in component-local arrays and `src/constants/`; all media lives in `public/` and is committed to git. That folder is about 650 MB, nearly all of it `public/video/`, where the modal clips run up to 90 MB each.
+A single-page marketing/portfolio site for the musician SHAHOVA. Next.js 16 App Router, React 19, Tailwind v4, framer-motion. Everything is static: no API routes, no database, no env vars, no data fetching. It is hosted on Vercel, and the root layout mounts Vercel Web Analytics (`<Analytics />` from `@vercel/analytics/next`), which counts page views on Vercel deployments only and just logs to the console in `next dev`. A language switch counts as a page view of the new language's URL. All content is hardcoded in component-local arrays and `src/constants/`; all media lives in `public/` and is committed to git. That folder is about 650 MB, nearly all of it `public/video/`, where the modal clips run up to 90 MB each.
 
 ## Architecture
 
 **One page, stacked sections.** [src/app/[lang]/page.tsx](src/app/[lang]/page.tsx) composes every section in order (Loading → Header → Hero → About → Format → Music → Live → Experience → Gallery → Contact → Footer → StickyPlayer). Adding a section means adding a component here, an entry in the nav array in [Header.tsx:37-44](src/components/Header.tsx#L37-L44), and its strings in all three dictionaries (see Languages). The header scrolls by `document.getElementById(id)`, so the section's `id` must match. It scrolls to the section's top edge with `window.scrollTo`, which ignores the `scroll-margin-top` rule in globals.css, so each section clears the fixed 64px header with its own top padding (`py-24`). The desktop nav appears from `lg`, not `md`: below 1024px the Russian labels don't fit beside the logo and the contact link.
 
-**Languages: English, Russian, Hebrew.** Each is its own statically rendered page, `/en`, `/ru` and `/he`, from [src/app/[lang]/](src/app/[lang]/layout.tsx). That layout is also the root layout and sets `lang` and `dir` on `<html>`. [src/proxy.ts](src/proxy.ts) redirects any path without a language prefix (usually `/`) to the language in the `NEXT_LOCALE` cookie, or failing that the best match for the browser's Accept-Language (`iw` counts as Hebrew), or English. The locale list and that matching are in [src/i18n/config.ts](src/i18n/config.ts).
+**Languages: English, Russian, Hebrew.** Each is its own statically rendered page, `/en`, `/ru` and `/he`, from [src/app/[lang]/](src/app/[lang]/layout.tsx). That layout is also the root layout and sets `lang` and `dir` on `<html>`. [src/proxy.ts](src/proxy.ts) redirects any path without a language prefix (usually `/`) to the language in the `NEXT_LOCALE` cookie, or failing that the best match for the browser's Accept-Language (`iw` counts as Hebrew), or English. Its matcher skips `/_next/`, `/_vercel/` and any path with a file extension. `/_vercel/` must stay excluded: Web Analytics posts page views to `/_vercel/insights/view`, and a redirect there loses them. The locale list and that matching are in [src/i18n/config.ts](src/i18n/config.ts).
 
 - All text lives in [src/i18n/dictionaries/](src/i18n/dictionaries/en.ts), one file per language, typed by `Dictionary` in [types.ts](src/i18n/types.ts), so a missing key in any language fails the type check. Song, video and format names (SOLO, DUO, …) stay in Latin in every language and remain in the components. About's paragraphs are `RichText` arrays (bold runs, plus the `award` run that opens the certificate), and each language can have a different number of them. `{name}`/`{n}` placeholders are filled by `fmt()`.
 - [dictionaries/index.ts](src/i18n/dictionaries/index.ts) typesets every string on load. It puts a non-breaking space before " — " so no line starts with a dash, and in Russian after one-letter words (в, с, и…). Write plain text in the dictionaries.
@@ -50,7 +50,7 @@ A single-page marketing/portfolio site for the musician SHAHOVA. Next.js 16 App 
 
 `hasActivePlayback` is distinct from `isPlaying`: it tracks whether the sticky player should exist at all, and is cleared by `closeStickyPlayer`. When adding a track, edit [src/constants/songs.ts](src/constants/songs.ts) — image and `src` paths must match files in `public/image/` and `public/sound/` exactly, including case (the audio files mix `.MP3` and `.mp3`).
 
-**Video is separate from audio.** Clips open in [VideoModal](src/components/VideoModal.tsx) (portal into `document.body`, z-index 9999) wrapping [CustomVideoPlayer](src/components/CustomVideoPlayer.tsx). The modal pauses the audio context on open so the two never play at once. Clip lists are local arrays inside `Carousel.tsx` and `Live.tsx`, not in `constants/`.
+**Video is separate from audio.** Clips open in [VideoModal](src/components/VideoModal.tsx) (portal into `document.body`, z-index 9999) wrapping [CustomVideoPlayer](src/components/CustomVideoPlayer.tsx). The modal pauses the audio context on open so the two never play at once. The clip lists for the hero marquee, Live and Format are in [src/constants/videos.ts](src/constants/videos.ts), because the structured data and the sitemap describe the same clips (see Search engines). Each entry carries its `duration` (seconds, from ffprobe) and `uploaded` (first commit, from git); update both when a file is replaced.
 
 **Two different carousels — don't confuse them.**
 
@@ -96,10 +96,15 @@ A single-page marketing/portfolio site for the musician SHAHOVA. Next.js 16 App 
 - Images go through `next/image` with explicit `sizes`; plain `<img>` (as `motion.img`, behind an eslint-disable comment) is used only in the Gallery and About lightboxes, where images have arbitrary aspect ratios. The one other exception is the Header logo (`/assets/logo.svg`).
 - Filenames in `public/` contain spaces, commas, and Cyrillic (`Весняним дощем clip.webp`). Reference them verbatim — they are not slugified.
 
+**Search engines.** The production origin is `https://www.shahova.com` (`SITE_URL` in [src/lib/site.ts](src/lib/site.ts); the bare domain redirects there). Everything below derives from it:
+
+- `generateMetadata` in [layout.tsx](src/app/[lang]/layout.tsx) writes each language's title, description, absolute canonical and hreflang links, Open Graph and Twitter tags. The words are in the dictionaries under `meta`, which nothing on the page shows. Keep titles under about 60 characters and descriptions to about 150–160. The link-preview picture is `public/image/og-shahova.jpg` (1200×630).
+- [page.tsx](src/app/[lang]/page.tsx) renders a JSON-LD graph built by [src/lib/seo.ts](src/lib/seo.ts): a Person (the artist), an EntertainmentBusiness (the bookable service in Haifa, with the four formats as offers), WebSite, WebPage and a VideoObject for every clip. Video titles and descriptions come from templates in `meta.video`, picked by each clip's `kind`. Validate changes with Google's Rich Results Test.
+- [sitemap.ts](src/app/sitemap.ts) lists the three language pages with their alternates and every video; [robots.ts](src/app/robots.ts) points to it. Next writes sitemap text into the XML unescaped, so `sitemap.ts` escapes it, and `absoluteUrl()` percent-encodes file names (spaces, Cyrillic, apostrophes).
+- SEO work must not change what a visitor sees. The design and the page's words stay as they are; keywords go only into metadata, alt text and the JSON-LD.
+
 ## Loose ends
 
 `src/app/test.tsx` and `test-aspect.html` are scratch files from working out video modal sizing. They are not routed or imported and can be ignored.
-
-The canonical and `hreflang` alternate links that `generateMetadata` writes for each language are relative (`/he`), because no `metadataBase` is set. Search engines want absolute URLs there; set `metadataBase` in [layout.tsx](src/app/[lang]/layout.tsx) once the production domain is known.
 
 `README.md` is the untouched create-next-app template and says nothing about this project. Its note about the Geist font is misleading: layout.tsx loads Geist as CSS variables, but `body` in globals.css is set to Arial.

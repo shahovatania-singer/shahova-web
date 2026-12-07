@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, frame, cancelFrame } from "framer-motion";
 import Reveal from "./Reveal";
 import FormatVideo from "./FormatVideo";
+import { FORMAT_VIDEOS } from "@/constants/videos";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePageVisible } from "@/hooks/usePageVisible";
@@ -155,28 +156,28 @@ const FORMATS: {
     id: "solo",
     thumbnail: "/image/Solo.webp",
     mainImage: "/image/Solo.webp",
-    video: "/video/format/SOLO.mp4",
+    video: FORMAT_VIDEOS.solo.video,
     sectionGap: "mb-6",
   },
   {
     id: "duo",
     thumbnail: "/image/Duo.webp",
     mainImage: "/image/Duo.webp",
-    video: "/video/format/DUO.mp4",
+    video: FORMAT_VIDEOS.duo.video,
     sectionGap: "mb-8",
   },
   {
     id: "trio",
     thumbnail: "/image/Trio.webp",
     mainImage: "/image/Trio.webp",
-    video: "/video/format/TRIO.mp4",
+    video: FORMAT_VIDEOS.trio.video,
     sectionGap: "mb-8",
   },
   {
     id: "full-band",
     thumbnail: "/image/Full BandF.webp",
     mainImage: "/image/Full BandF.webp",
-    video: "/video/format/FULL BAND.mp4",
+    video: FORMAT_VIDEOS["full-band"].video,
     sectionGap: "mb-8",
   },
 ];

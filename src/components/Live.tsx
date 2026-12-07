@@ -5,57 +5,9 @@ import Image from "next/image";
 import VideoModal from "./VideoModal";
 import Reveal from "./Reveal";
 import { useI18n } from "@/context/I18nContext";
+import { LIVE_VIDEOS } from "@/constants/videos";
 
-const PERFORMANCES = [
-  {
-    id: 1,
-    title: "Solo Performance",
-    image: "/image/Solo Performance.webp",
-    video: "/video/Solo Performance.mp4",
-  },
-  {
-    id: 2,
-    title: "Let It Snow",
-    image: "/image/Let It Snow L.webp",
-    video: "/video/Let It Snow.mp4",
-  },
-  {
-    id: 3,
-    title: "Fly me to the moon",
-    image: "/image/Fly me to the moon.webp",
-    video: "/video/Fly me to the moon.mp4",
-  },
-  {
-    id: 4,
-    title: "S'Wonderful",
-    image: "/image/S'Wonderful.webp",
-    video: "/video/S'Wonderful.mp4",
-  },
-  {
-    id: 5,
-    title: "Celebration Party",
-    image: "/image/Celebration Party.webp",
-    video: "/video/Celebration Party.mp4",
-  },
-  {
-    id: 6,
-    title: "Full Band",
-    image: "/image/Full Band.webp",
-    video: "/video/Full Band.mp4",
-  },
-  {
-    id: 7,
-    title: "Sway",
-    image: "/image/Sway m.webp",
-    video: "/video/Sway.mp4",
-  },
-  {
-    id: 8,
-    title: "All I want for Christmas",
-    image: "/image/All I want for Christmas.webp",
-    video: "/video/All I want for Christmas.mp4",
-  },
-];
+const PERFORMANCES = LIVE_VIDEOS;
 
 export default function Live() {
   const { t } = useI18n();
@@ -99,7 +51,7 @@ export default function Live() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 w-full">
         {PERFORMANCES.map((perf) => (
           <Reveal
-            key={perf.id}
+            key={perf.video}
             onClick={() => openVideo(perf.video, perf.title, perf.image)}
             className="group relative w-full aspect-[4/3] bg-[#050505] cursor-pointer overflow-hidden"
             role="button"

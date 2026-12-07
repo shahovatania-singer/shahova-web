@@ -50,6 +50,8 @@ export function I18nProvider({
     const root = document.documentElement;
     root.lang = next;
     root.dir = localeDir(next);
+    // The tab title too: it is the one piece of metadata a visitor sees.
+    document.title = dictionaries[next].meta.title;
 
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
 

@@ -11,10 +11,26 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StickyPlayer from "@/components/StickyPlayer";
 import { StarsBackground } from "@/components/StarsBackground";
+import { isLocale } from "@/i18n/config";
+import { structuredData } from "@/lib/seo";
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  // The route's language is right here: this only feeds the JSON-LD, which
+  // crawlers read per URL. Components still take theirs from useI18n().
+  const { lang } = await params;
+  const jsonLd = isLocale(lang) ? structuredData(lang) : null;
+
   return (
     <main className="relative min-h-screen flex flex-col text-white selection:bg-red-600 selection:text-white bg-black">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          // "<" escaped so no string in the data can close the script tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <StarsBackground starColor="#cccccc">
         {/* Loading Screen */}
         <Loading />

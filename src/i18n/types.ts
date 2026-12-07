@@ -33,8 +33,34 @@ export interface FormatCopy {
  *
  * `{name}` and `{n}` are placeholders filled in by `fmt()`.
  */
+/** A video's title and description for search results; `{title}` is its name. */
+export interface VideoSeoCopy {
+  name: string;
+  description: string;
+}
+
 export interface Dictionary {
-  meta: { description: string };
+  /**
+   * For search engines and link previews only; none of it is shown on the
+   * page. Used by generateMetadata, the sitemap and the JSON-LD.
+   */
+  meta: {
+    /** The <title>. Keep it under about 60 characters. */
+    title: string;
+    /** The meta description. Keep it to about 150–160 characters. */
+    description: string;
+    ogImageAlt: string;
+    /** The artist's job title in the JSON-LD. */
+    jobTitle: string;
+    /** What the formats are, as a service type in the JSON-LD. */
+    serviceType: string;
+    city: string;
+    country: string;
+    /** Name and description templates for each kind of video. */
+    video: Record<"clip" | "live" | "showreel" | "format", VideoSeoCopy>;
+    /** Added to the description of Moonlight's video. */
+    award: string;
+  };
   nav: {
     about: string;
     format: string;
