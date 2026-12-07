@@ -372,13 +372,18 @@ export default function Format() {
       {/* Content Columns */}
       <div
         ref={contentRef}
-        className="flex flex-col lg:flex-row gap-20 lg:gap-32 items-center lg:items-stretch w-full"
+        className="flex flex-col lg:flex-row gap-20 lg:gap-12 xl:gap-20 items-center lg:items-stretch w-full"
       >
         {/* Left Column - List.
             overflow-anchor is off so Chrome's scroll anchoring doesn't also
             shift the page while the photos resize — followSelection owns that,
-            and this keeps Chrome and Safari behaving the same. */}
-        <div className="w-full lg:w-[35%] flex flex-col gap-4 [overflow-anchor:none]">
+            and this keeps Chrome and Safari behaving the same.
+
+            Beside the photos the list and the stack share one height: the
+            taller of the list and a 4:3 card as wide as the stack's column.
+            When the card is the taller, justify-between spreads the rows so
+            the first and last line up with its edges. */}
+        <div className="w-full lg:w-[30%] lg:flex-shrink-0 flex flex-col gap-4 lg:justify-between [overflow-anchor:none]">
           {FORMATS.map((format, index) => {
             const isSelected = index === selectedIndex;
             const copy = t.format.items[format.id];
@@ -396,10 +401,19 @@ export default function Format() {
                       : "border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer"
                   }`}
                 >
-                  <div className="flex items-center gap-4 md:gap-6 p-3 md:p-4">
+                  {/* Compact from lg to xl, where the 96px rows would make the
+                      list taller than the 4:3 card the column has room for,
+                      and the card would have to crop the video to match.
+                      There the thumbnail scales with the viewport so the list
+                      comes out as tall as the card: the card is
+                      0.75 × (0.7 × (100vw − 64px) − 96px) = 52.5vw − 105.6px
+                      tall, the list 4 × (thumbnail + 28px) + 48px, which
+                      solves to 13.125vw − 66.4px, kept between 64 and 96px.
+                      Change it with the list width, gaps or row padding. */}
+                  <div className="flex items-center gap-4 md:gap-6 lg:gap-4 xl:gap-6 p-3 md:p-4 lg:p-3 xl:p-4">
                     {/* Thumbnail */}
                     <div
-                      className={`relative w-16 h-16 md:w-24 md:h-24 bg-zinc-800 overflow-hidden flex-shrink-0 transition-all duration-300 ${!isSelected ? "grayscale opacity-50" : ""}`}
+                      className={`relative w-16 h-16 md:w-24 md:h-24 lg:w-[clamp(4rem,13.125vw_-_4.15rem,6rem)] lg:h-[clamp(4rem,13.125vw_-_4.15rem,6rem)] xl:w-24 xl:h-24 bg-zinc-800 overflow-hidden flex-shrink-0 transition-all duration-300 ${!isSelected ? "grayscale opacity-50" : ""}`}
                     >
                       <Image
                         src={format.thumbnail}
@@ -412,10 +426,11 @@ export default function Format() {
 
                     {/* Text Content */}
                     <div className="flex flex-col flex-1 justify-center min-w-0">
-                      {/* Beside the photos the list is 35% wide, which leaves
-                          the title 180px at 1024px. "FULL BAND" needs 189px
-                          at 36px, so on narrow desktops the size follows the
-                          viewport (3.2vw) and is back to 36px from 1125px. */}
+                      {/* Beside the photos the list is 30% wide, which leaves
+                          the title 176px at 1024px and 209px at 1280px. "FULL
+                          BAND" needs 189px at 36px, so on narrow desktops the
+                          size follows the viewport (3.2vw) and is back to 36px
+                          from 1125px. */}
                       <span
                         className={`text-2xl md:text-4xl lg:text-[length:min(3.2vw,2.25rem)] font-black leading-[0.85] tracking-tighter uppercase transition-colors truncate ${
                           isSelected ? "text-white" : "text-gray-400"
@@ -427,7 +442,7 @@ export default function Format() {
                       {isSelected && (
                         // Wraps: a long translated subtitle pushes MORE onto
                         // its own line instead of out of the row.
-                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-2 md:mt-3 md:pe-4">
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-2 md:mt-3 lg:mt-2 xl:mt-3 md:pe-4">
                           <span className="text-xs font-semibold tracking-[0.15em] text-gray-300 uppercase">
                             {copy.subtitle}
                           </span>
@@ -458,7 +473,11 @@ export default function Format() {
                         className="overflow-hidden lg:hidden"
                       >
                         <div className="px-3 pb-3 md:px-4 md:pb-4">
-                          <div className="relative w-full aspect-[4/3] max-h-[70svh] overflow-hidden bg-zinc-900">
+                          {/* 4:3, the shape the clips are cut to. Capped by
+                              width rather than height so a short, wide screen
+                              (a phone on its side) shows the whole frame
+                              instead of a cropped strip. */}
+                          <div className="relative w-full max-w-[calc(70svh*4/3)] mx-auto aspect-[4/3] overflow-hidden bg-zinc-900">
                             <Image
                               src={format.mainImage}
                               alt={copy.title}
@@ -483,46 +502,55 @@ export default function Format() {
 
         {/* Right Column - Image Stack (side-by-side layout only). The cards
             behind fan out away from the list: rightward, or leftward in
-            right-to-left, where the list sits on the right. */}
-        <Reveal className="relative hidden lg:block lg:w-[55%] flex-shrink-0 pe-12">
-          {FORMATS.map((format, i) => {
-            // Queue order: whatever plays next sits directly behind the front.
-            const index =
-              (i - selectedIndex + FORMATS.length) % FORMATS.length;
-            const isFront = index === 0;
+            right-to-left, where the list sits on the right, into the column's
+            end padding.
 
-            return (
-              <motion.div
-                key={format.id}
-                layout
-                initial={false}
-                animate={{
-                  x: index * 32 * (dir === "rtl" ? -1 : 1),
-                  zIndex: 30 - index * 10,
-                  opacity: isFront ? 1 : 0.8 - index * 0.2,
-                }}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className={`absolute inset-0 bottom-0 overflow-hidden shadow-[0px_0px_50px_rgba(0,0,0,0.5)] bg-zinc-900 ${
-                  !isFront
-                    ? "border-s-[4px] border-black grayscale mix-blend-luminosity"
-                    : ""
-                }`}
-                style={{ insetInlineEnd: "48px" }} // Make room for the shifted back elements
-              >
-                <Image
-                  src={format.mainImage}
-                  alt={t.format.items[format.id].title}
-                  fill
-                  sizes="55vw"
-                  className="object-cover"
-                />
-                <div
-                  data-video-slot={`side:${format.id}`}
-                  className="absolute inset-0"
-                />
-              </motion.div>
-            );
-          })}
+            The column takes all the width the list leaves, and the stack fills
+            it at 4:3, the shape the clips are cut to. That card's height is
+            what the row offers the list, so the two columns come out the same
+            height; if the list is the taller, min-h-full stretches the card to
+            match and it gives up a sliver at the sides instead. */}
+        <Reveal className="relative hidden lg:block lg:flex-1 min-w-0 pe-12">
+          <div className="relative w-full aspect-[4/3] min-h-full">
+            {FORMATS.map((format, i) => {
+              // Queue order: whatever plays next sits directly behind the front.
+              const index =
+                (i - selectedIndex + FORMATS.length) % FORMATS.length;
+              const isFront = index === 0;
+
+              // No `layout`: the card's size comes from the list beside it
+              // and must change in the same frame, not animate after it.
+              return (
+                <motion.div
+                  key={format.id}
+                  initial={false}
+                  animate={{
+                    x: index * 32 * (dir === "rtl" ? -1 : 1),
+                    zIndex: 30 - index * 10,
+                    opacity: isFront ? 1 : 0.8 - index * 0.2,
+                  }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  className={`absolute inset-0 overflow-hidden shadow-[0px_0px_50px_rgba(0,0,0,0.5)] bg-zinc-900 ${
+                    !isFront
+                      ? "border-s-[4px] border-black grayscale mix-blend-luminosity"
+                      : ""
+                  }`}
+                >
+                  <Image
+                    src={format.mainImage}
+                    alt={t.format.items[format.id].title}
+                    fill
+                    sizes="(min-width: 1440px) 840px, 58vw"
+                    className="object-cover"
+                  />
+                  <div
+                    data-video-slot={`side:${format.id}`}
+                    className="absolute inset-0"
+                  />
+                </motion.div>
+              );
+            })}
+          </div>
         </Reveal>
       </div>
 
