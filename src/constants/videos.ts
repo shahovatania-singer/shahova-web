@@ -220,28 +220,30 @@ export const FORMAT_VIDEOS: Record<
   FormatId,
   { image: string; video: string; duration: number; uploaded: string }
 > = {
+  // Solo, Duo and Trio were replaced by the 4:3 edits in 0c78b67, Full Band
+  // again on 2026-12-08.
   solo: {
     image: "/image/Solo.webp",
     video: "/video/format/SOLO.mp4",
     duration: 15,
-    uploaded: "2026-11-09T23:48:32+02:00",
+    uploaded: "2026-12-07T19:45:14+02:00",
   },
   duo: {
     image: "/image/Duo.webp",
     video: "/video/format/DUO.mp4",
     duration: 43,
-    uploaded: "2026-11-09T23:48:32+02:00",
+    uploaded: "2026-12-07T19:45:14+02:00",
   },
   trio: {
     image: "/image/Trio.webp",
     video: "/video/format/TRIO.mp4",
     duration: 42,
-    uploaded: "2026-11-09T23:48:32+02:00",
+    uploaded: "2026-12-07T19:45:14+02:00",
   },
   "full-band": {
     image: "/image/Full BandF.webp",
     video: "/video/format/FULL BAND.mp4",
     duration: 31,
-    uploaded: "2026-11-09T23:48:32+02:00",
+    uploaded: "2026-12-08T19:17:47+02:00",
   },
 };
